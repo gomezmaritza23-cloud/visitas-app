@@ -1,36 +1,35 @@
 <!doctype html>
 <html lang="es-CO">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1d5fa8">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="css/app.css">
-<title>Visitas</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F5F6F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1113" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Registro de visitas a clientes empresa, con tareas y recordatorios. Funciona sin internet.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Visitas">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <title>Visitas</title>
+  <meta name="claude:search" content="App móvil para registrar visitas comerciales a clientes empresa: notas de la conversación, contactos clave, servicios con operador y fin de contrato, NIT y sedes. Al cerrar cada visita propone tareas con recordatorio. Funciona sin internet, importa y exporta Excel. Diseño sobrio verde azulado, tipo CRM de bolsillo.">
+  <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
-<symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
-<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-<symbol id="i-list" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></symbol>
-<symbol id="i-cfg" viewBox="0 0 24 24"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></symbol>
-<symbol id="i-archive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></symbol>
-<symbol id="i-cal" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="M19 16v6"/><path d="M16 19h6"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-<symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></symbol>
-</svg>
-<header><h1>Visitas</h1><div id="estado" role="status"></div></header>
-<main id="app"><p class="vacio">Cargando…</p></main>
-<nav>
-<a href="#/" data-r="inicio"><svg class="i"><use href="#i-home"/></svg>Inicio</a>
-<a href="#/clientes" data-r="clientes"><svg class="i"><use href="#i-users"/></svg>Clientes</a>
-<a href="#/tareas" data-r="tareas"><svg class="i"><use href="#i-list"/></svg>Tareas</a>
-<a href="#/ajustes" data-r="ajustes"><svg class="i"><use href="#i-cfg"/></svg>Ajustes</a>
-</nav>
-<script defer src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
-<script type="module" src="js/app.js"></script>
+  <div id="app">
+    <header id="barra" class="barra"></header>
+    <main id="vista" class="vista" tabindex="-1">
+      <div class="cargando" aria-label="Cargando"><span></span><span></span><span></span></div>
+    </main>
+  </div>
+  <nav id="tabs" class="tabs" aria-label="Secciones"></nav>
+  <div id="aviso-version" class="aviso-version" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="hoja" class="hoja" aria-modal="true"></dialog>
+  <noscript><p class="noscript">Esta app necesita JavaScript activado.</p></noscript>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

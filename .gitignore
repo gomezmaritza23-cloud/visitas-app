@@ -1,4 +1,7 @@
+# Nunca subir datos reales de clientes
 *.xlsx
 *.xls
 *.csv
+*.ics
 .DS_Store
+node_modules/
